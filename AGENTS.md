@@ -8,7 +8,7 @@
   - **Russell Hobbs Chilluxe** ice cream maker with **3 tubs** (supports spinning, Re-Spin, and Mix-In).
   - **Thermomix TM6** for preparing, heating, infusing, and emulsifying bases.
 - **Repository Files**:
-  - `index.html` — Single-page UI, tub-scaling engine, interactive checklists, and `localStorage` override/backup support. Fetches `./recipes.json` at runtime.
+  - `index.html` — Read-only single-page UI, tub-scaling engine, and interactive checklists. Fetches `./recipes.json` at runtime.
   - `recipes.json` — Source of truth for all published recipes.
   - `manifest.webmanifest`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32x32.png`, `favicon-16x16.png`, `favicon.ico` — Web app manifest and Safari/iOS Home Screen icon assets (keep all asset links relative with `./` for GitHub Pages subpath hosting).
   - `AGENTS.md` — Repository instructions and schema reference for agents.
@@ -35,7 +35,7 @@ When creating or adapting Philadelphia-style (egg-free) recipes, start from this
 
 | Field | Required | Type | Notes |
 | --- | --- | --- | --- |
-| `id` | Yes | `string` | Unique kebab-case slug (e.g. `"mint-choc-chip"`). Do not rename existing IDs so user `localStorage` overrides/checklists stay aligned. |
+| `id` | Yes | `string` | Unique kebab-case slug (e.g. `"mint-choc-chip"`). Must be unique across all recipes. |
 | `name` | Yes | `string` | Display title in the sidebar and recipe header. Keep flavour titles concise and omit `"Ice Cream"` (e.g. `"Vanilla"`, `"Chocolate"`, `"Mint Choc Chip"`). |
 | `tag` | No | `string` | Short sidebar pill badge (e.g. `"Classic"`, `"Rich"`, `"Mix-In"`, `"Fruit"`, `"Template"`). |
 | `subtitle` | No | `string` | One-line summary under the recipe title. |

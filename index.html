@@ -448,87 +448,6 @@
       overflow-wrap: break-word;
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      max-width: 540px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
-    }
-
-    .modal h2 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-      background: #fafdff;
-    }
-
-    .form-group textarea {
-      resize: vertical;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #fff;
-    }
-
-    .helper-text {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-
     .toast {
       position: fixed;
       bottom: calc(20px + env(safe-area-inset-bottom));
@@ -587,11 +506,6 @@
       .ing-qty {
         min-width: 64px;
       }
-
-      .form-group input,
-      .form-group textarea {
-        font-size: 16px;
-      }
     }
   </style>
 </head>
@@ -614,8 +528,6 @@
           <button class="tub-btn" data-tubs="2">2 Tubs</button>
           <button class="tub-btn active" data-tubs="3">3 Tubs</button>
         </div>
-        <button class="btn btn-primary" id="newFlavourBtn">+ New Flavour</button>
-        <button class="btn" id="backupBtn">Backup</button>
       </div>
     </header>
 
@@ -629,76 +541,12 @@
     </main>
   </div>
 
-  <!-- Add / Edit Flavour Modal -->
-  <div class="modal-backdrop" id="flavourModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <h2 id="modalTitle">New Flavour</h2>
-      <form id="flavourForm">
-        <input type="hidden" id="editRecipeId" />
-        <div class="form-group">
-          <label for="fName">Flavour Name</label>
-          <input id="fName" type="text" placeholder="e.g. Mint Choc Chip" required />
-        </div>
-        <div class="form-group">
-          <label for="fTag">Tag</label>
-          <input id="fTag" type="text" placeholder="e.g. Classic, Mix-In, Fruit" />
-        </div>
-        <div class="form-group">
-          <label for="fSubtitle">Short Description</label>
-          <input id="fSubtitle" type="text" placeholder="e.g. Peppermint base with dark chocolate rubble" />
-        </div>
-        <div class="form-group">
-          <label for="fIngredients">Ingredients (for 3 tubs — one per line)</label>
-          <textarea id="fIngredients" rows="7" placeholder="435g | pouring/whipping cream&#10;325g | full-cream milk&#10;160g | white caster sugar&#10;22g | full-cream milk powder&#10;1/8 tsp | fine sea salt"></textarea>
-          <div class="helper-text">Format: <strong>amount | ingredient</strong> (amounts are entered at 3-tub scale and auto-scale for 1–2 tubs).</div>
-        </div>
-        <div class="form-group">
-          <label for="fSteps">TM6 &amp; Chilluxe Method (one step per line)</label>
-          <textarea id="fSteps" rows="6" placeholder="Warm base 4–5 min / 60°C / Speed 2.5 until dissolved.&#10;Stir in flavourings 10 sec / Speed 3.&#10;Divide into tubs, cool 20–30 min, lid, freeze flat 24 hrs.&#10;Spin on Ice Cream (Re-Spin if powdery)."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="fNote">Notes (optional)</label>
-          <input id="fNote" type="text" placeholder="Optional serving or mix-in notes" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Flavour</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Backup / Restore Modal -->
-  <div class="modal-backdrop" id="backupModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
-      <h2 id="backupTitle">Backup &amp; Restore Recipes</h2>
-      <div class="form-group">
-        <label for="backupJson">Recipes JSON</label>
-        <textarea id="backupJson" rows="10"></textarea>
-        <div class="helper-text">Copy this JSON to back up your custom flavours, or paste a saved JSON backup and click Restore.</div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn" id="resetDefaultsBtn">Reset to Defaults</button>
-        <button type="button" class="btn" id="copyBackupBtn">Copy JSON</button>
-        <button type="button" class="btn btn-primary" id="restoreBackupBtn">Restore JSON</button>
-        <button type="button" class="btn" id="closeBackupBtn">Close</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
     /**
      * Recipes are loaded from ./recipes.json (all quantities defined at 3-tub scale).
-     * Local edits and custom flavours are stored as diffs in localStorage so updates
-     * committed to recipes.json remain visible automatically.
      */
-    const STORAGE_KEY = "chilluxe_studio_overrides_v1";
-    const LEGACY_STORAGE_KEY = "chilluxe_studio_recipes_v1";
-
-    let baseRecipes = [];
-
     const state = {
       recipes: [],
       activeId: "vanilla",
@@ -706,78 +554,6 @@
       variantByRecipe: {},
       checked: {}
     };
-
-    function loadLocalOverrides() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            return {
-              overrides: parsed.overrides && typeof parsed.overrides === "object" && !Array.isArray(parsed.overrides) ? parsed.overrides : {},
-              deleted: Array.isArray(parsed.deleted) ? parsed.deleted : [],
-              custom: Array.isArray(parsed.custom) ? parsed.custom : []
-            };
-          }
-        }
-      } catch (e) {
-        console.warn("Could not load saved recipe overrides:", e);
-      }
-      return { overrides: {}, deleted: [], custom: [] };
-    }
-
-    function mergeRecipes(base, local) {
-      const deletedSet = new Set(local.deleted || []);
-      const baseIds = new Set(base.map(r => r.id));
-      const merged = [];
-
-      for (const r of base) {
-        if (deletedSet.has(r.id)) continue;
-        const override = local.overrides && local.overrides[r.id];
-        merged.push(structuredClone(override || r));
-      }
-
-      for (const c of (local.custom || [])) {
-        if (c && c.id && !baseIds.has(c.id)) {
-          merged.push(structuredClone(c));
-        }
-      }
-
-      return merged;
-    }
-
-    function saveRecipes() {
-      try {
-        const currentById = new Map(state.recipes.map(r => [r.id, r]));
-        const baseIds = new Set(baseRecipes.map(r => r.id));
-        const overrides = {};
-        const deleted = [];
-        const custom = [];
-
-        for (const baseRecipe of baseRecipes) {
-          const current = currentById.get(baseRecipe.id);
-          if (!current) {
-            deleted.push(baseRecipe.id);
-          } else if (JSON.stringify(current) !== JSON.stringify(baseRecipe)) {
-            overrides[baseRecipe.id] = current;
-          }
-        }
-
-        for (const recipe of state.recipes) {
-          if (!baseIds.has(recipe.id)) {
-            custom.push(recipe);
-          }
-        }
-
-        if (Object.keys(overrides).length === 0 && deleted.length === 0 && custom.length === 0) {
-          localStorage.removeItem(STORAGE_KEY);
-        } else {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ overrides, deleted, custom }));
-        }
-      } catch (e) {
-        console.warn("Could not save recipes:", e);
-      }
-    }
 
     function formatNumber(val, unit) {
       if (unit === "g" || unit === "ml") {
@@ -880,7 +656,7 @@
         panel.innerHTML = `
           <div class="card">
             <h2 class="recipe-title">No Recipes Loaded</h2>
-            <p class="recipe-subtitle">Add a new flavour or open Backup to reset to the default recipes.</p>
+            <p class="recipe-subtitle">No recipes were found in recipes.json.</p>
           </div>
         `;
         return;
@@ -925,8 +701,6 @@
         `;
       }).join("");
 
-      const isCustom = !baseRecipes.some(d => d.id === recipe.id);
-
       panel.innerHTML = `
         <div class="card">
           <div class="recipe-header">
@@ -938,8 +712,6 @@
             <div class="recipe-actions">
               <button class="btn btn-sm" id="copyMdBtn">Copy Recipe</button>
               <button class="btn btn-sm" id="resetChecksBtn">Clear Checks</button>
-              <button class="btn btn-sm" id="editRecipeBtn">Edit</button>
-              ${isCustom ? `<button class="btn btn-sm" id="deleteRecipeBtn">Delete</button>` : ""}
             </div>
           </div>
         </div>
@@ -1003,115 +775,6 @@
           .then(() => showToast("Copied recipe to clipboard"))
           .catch(() => showToast("Copy failed"));
       });
-
-      document.getElementById("editRecipeBtn").addEventListener("click", () => openFlavourModal(recipe));
-
-      const delBtn = document.getElementById("deleteRecipeBtn");
-      if (delBtn) {
-        delBtn.addEventListener("click", () => {
-          if (!confirm(`Delete "${recipe.name}"?`)) return;
-          state.recipes = state.recipes.filter(r => r.id !== recipe.id);
-          state.activeId = state.recipes[0]?.id || "";
-          saveRecipes();
-          render();
-          showToast("Flavour deleted");
-        });
-      }
-    }
-
-    function normalizeFractions(str) {
-      const unicodeMap = {
-        "⅛": 0.125,
-        "¼": 0.25,
-        "⅓": 0.333,
-        "½": 0.5,
-        "⅔": 0.667,
-        "¾": 0.75
-      };
-      return str
-        .replace(/(\d+)\s*([⅛¼⅓½⅔¾])/g, (_, whole, frac) => String(Number(whole) + unicodeMap[frac]))
-        .replace(/[⅛¼⅓½⅔¾]/g, ch => String(unicodeMap[ch]))
-        .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, whole, num, den) => {
-          const d = Number(den);
-          return d ? String(Number(whole) + Number(num) / d) : `${whole} ${num}/${den}`;
-        })
-        .replace(/(\d+)\/(\d+)/g, (_, num, den) => {
-          const d = Number(den);
-          return d ? String(Number(num) / d) : `${num}/${den}`;
-        });
-    }
-
-    function parseIngredientLine(line) {
-      const parts = line.split("|").map(s => s.trim());
-      if (parts.length < 2) {
-        return { rawQty: "", name: line.trim() };
-      }
-      const rawQtyStr = parts[0];
-      const qtyStr = normalizeFractions(rawQtyStr);
-      const name = parts.slice(1).join(" | ");
-      const rangeMatch = qtyStr.match(/^(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(.*)$/);
-      if (rangeMatch) {
-        return {
-          min: parseFloat(rangeMatch[1]),
-          max: parseFloat(rangeMatch[2]),
-          unit: rangeMatch[3].trim(),
-          name
-        };
-      }
-      const numMatch = qtyStr.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
-      if (numMatch) {
-        return {
-          amount: parseFloat(numMatch[1]),
-          unit: numMatch[2].trim(),
-          name
-        };
-      }
-      return { rawQty: rawQtyStr, name };
-    }
-
-    function serializeIngredient(item) {
-      const qty = formatQty(item, 3);
-      return qty ? `${qty} | ${item.name}` : item.name;
-    }
-
-    function openFlavourModal(recipe = null) {
-      if (baseRecipes.length === 0) {
-        showToast("Recipes are still loading");
-        return;
-      }
-      const modal = document.getElementById("flavourModal");
-      document.getElementById("modalTitle").textContent = recipe ? `Edit ${recipe.name}` : "New Flavour";
-      document.getElementById("editRecipeId").value = recipe ? recipe.id : "";
-      document.getElementById("fName").value = recipe ? recipe.name : "";
-      document.getElementById("fTag").value = recipe ? (recipe.tag || "") : "";
-      document.getElementById("fSubtitle").value = recipe ? (recipe.subtitle || "") : "";
-      document.getElementById("fNote").value = recipe ? (recipe.note || "") : "";
-
-      if (recipe) {
-        const content = getActiveContent(recipe);
-        document.getElementById("fIngredients").value = content.ingredients.map(serializeIngredient).join("\n");
-        document.getElementById("fSteps").value = content.steps.join("\n");
-      } else {
-        document.getElementById("fIngredients").value = [
-          "435g | pouring/whipping cream",
-          "325g | full-cream milk",
-          "160g | white caster sugar",
-          "22g | full-cream milk powder (~2 tbsp)",
-          "1/8 tsp | fine sea salt"
-        ].join("\n");
-        document.getElementById("fSteps").value = [
-          "Add cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm 4–5 min / 60°C / Speed 2.5 until dissolved.",
-          "Add flavourings and mix 10 sec / Speed 3.",
-          "Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered 20–30 minutes, lid, and freeze flat for 24 hours.",
-          "Spin on Ice Cream (Re-Spin if powdery)."
-        ].join("\n");
-      }
-
-      modal.classList.add("open");
-    }
-
-    function closeFlavourModal() {
-      document.getElementById("flavourModal").classList.remove("open");
     }
 
     function escapeHtml(str) {
@@ -1155,7 +818,7 @@
         <div class="card">
           <h2 class="recipe-title">Could not load recipes.json</h2>
           <p class="recipe-subtitle">${escapeHtml(message + fileHint)}</p>
-          <div class="modal-actions" style="justify-content: flex-start;">
+          <div class="recipe-actions" style="margin-top: 16px;">
             <button type="button" class="btn btn-primary" id="retryLoadBtn">Retry</button>
           </div>
         </div>
@@ -1174,9 +837,7 @@
         if (!Array.isArray(data) || data.length === 0) {
           throw new Error("recipes.json must contain a non-empty array of recipes.");
         }
-        baseRecipes = data;
-        const local = loadLocalOverrides();
-        state.recipes = mergeRecipes(baseRecipes, local);
+        state.recipes = data;
         if (!state.recipes.some(r => r.id === state.activeId)) {
           state.activeId = state.recipes[0]?.id || "";
         }
@@ -1193,123 +854,6 @@
         state.tubs = Number(btn.dataset.tubs);
         render();
       });
-    });
-
-    document.getElementById("newFlavourBtn").addEventListener("click", () => openFlavourModal(null));
-    document.getElementById("cancelModalBtn").addEventListener("click", closeFlavourModal);
-    document.getElementById("flavourModal").addEventListener("click", (e) => {
-      if (e.target.id === "flavourModal") closeFlavourModal();
-    });
-
-    document.getElementById("flavourForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (baseRecipes.length === 0) {
-        showToast("Recipes are still loading");
-        return;
-      }
-      const editId = document.getElementById("editRecipeId").value.trim();
-      const name = document.getElementById("fName").value.trim();
-      const tag = document.getElementById("fTag").value.trim();
-      const subtitle = document.getElementById("fSubtitle").value.trim();
-      const note = document.getElementById("fNote").value.trim();
-      const ingredients = document.getElementById("fIngredients").value
-        .split("\n")
-        .map(l => l.trim())
-        .filter(Boolean)
-        .map(parseIngredientLine);
-      const steps = document.getElementById("fSteps").value
-        .split("\n")
-        .map(l => l.trim())
-        .filter(Boolean);
-
-      if (!name || ingredients.length === 0) return;
-
-      if (editId) {
-        const idx = state.recipes.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          const existing = state.recipes[idx];
-          if (existing.variants && existing.variants.length > 0) {
-            const vId = state.variantByRecipe[existing.id] || existing.variants[0].id;
-            const vIdx = existing.variants.findIndex(v => v.id === vId);
-            if (vIdx !== -1) {
-              existing.variants[vIdx].ingredients = ingredients;
-              existing.variants[vIdx].steps = steps;
-            }
-            existing.name = name;
-            existing.tag = tag;
-            existing.subtitle = subtitle;
-            existing.note = note;
-          } else {
-            state.recipes[idx] = { ...existing, name, tag, subtitle, ingredients, steps, note };
-          }
-          state.activeId = editId;
-        }
-      } else {
-        const newId = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36);
-        state.recipes.push({ id: newId, name, tag: tag || "Custom", subtitle, ingredients, steps, note });
-        state.activeId = newId;
-      }
-
-      saveRecipes();
-      closeFlavourModal();
-      render();
-      showToast(editId ? "Flavour updated" : "Flavour added");
-    });
-
-    // Backup Modal
-    const backupModal = document.getElementById("backupModal");
-    document.getElementById("backupBtn").addEventListener("click", () => {
-      if (baseRecipes.length === 0) {
-        showToast("Recipes are still loading");
-        return;
-      }
-      document.getElementById("backupJson").value = JSON.stringify(state.recipes, null, 2);
-      backupModal.classList.add("open");
-    });
-    document.getElementById("closeBackupBtn").addEventListener("click", () => backupModal.classList.remove("open"));
-    backupModal.addEventListener("click", (e) => {
-      if (e.target.id === "backupModal") backupModal.classList.remove("open");
-    });
-    document.getElementById("copyBackupBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(document.getElementById("backupJson").value)
-        .then(() => showToast("Backup JSON copied"))
-        .catch(() => showToast("Copy failed"));
-    });
-    document.getElementById("restoreBackupBtn").addEventListener("click", () => {
-      if (baseRecipes.length === 0) {
-        showToast("Recipes are still loading");
-        return;
-      }
-      try {
-        const parsed = JSON.parse(document.getElementById("backupJson").value);
-        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("Invalid format");
-        state.recipes = parsed;
-        state.activeId = parsed[0].id;
-        saveRecipes();
-        backupModal.classList.remove("open");
-        render();
-        showToast("Recipes restored");
-      } catch (err) {
-        alert("Invalid JSON backup. Please check the format and try again.");
-      }
-    });
-    document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
-      if (baseRecipes.length === 0) {
-        showToast("Recipes are still loading");
-        return;
-      }
-      if (!confirm("Reset all recipes back to the defaults?")) return;
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(LEGACY_STORAGE_KEY);
-      } catch (e) {
-        console.warn("Could not clear localStorage:", e);
-      }
-      state.recipes = structuredClone(baseRecipes);
-      state.activeId = state.recipes[0]?.id || "";
-      document.getElementById("backupJson").value = JSON.stringify(state.recipes, null, 2);
-      render();
-      showToast("Reset to default recipes");
     });
 
     init();
