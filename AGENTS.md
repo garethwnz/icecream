@@ -19,17 +19,17 @@
 
 `recipes.json` is a **2-space indented, strict JSON top-level array** of recipe objects.
 
-> **3-Tub Scale Rule:** Every quantity in `recipes.json` **must** be authored at **3-tub scale**. In the UI, selecting 1 Tub or 2 Tubs automatically scales quantities by `tubs / 3`.
+> **3-Tub Scale Rule:** Every quantity in `recipes.json` **must** be authored at **3-tub scale**, targeting **~400 ml poured per tub (~1,200 ml poured / ~1,215–1,225 ml made in the TM6)** so each tub sits cleanly just below the Chilluxe **Spoonable Max** line (the higher fill line used for Ice Cream, Light Ice Cream, Gelato, Sorbet, and Frozen Yoghurt — not the lower Milkshake `Frozen Max` line). In the UI, selecting 1 Tub or 2 Tubs automatically scales quantities by `tubs / 3`.
 
 ### Standard 3-Tub Philadelphia Base Reference
 
-When creating or adapting Philadelphia-style (egg-free) recipes, start from this 3-tub dairy base:
+When creating or adapting Philadelphia-style (egg-free) recipes, start from this 3-tub dairy base (~1,199 ml base; ~400 ml/tub once flavouring is added):
 
-- `435g` pouring/whipping cream
-- `325g` full-cream milk
-- `160g` white caster sugar
-- `22g` full-cream milk powder (`~2 tbsp`)
-- `0.125 tsp` fine sea salt
+- `600g` pouring/whipping cream
+- `450g` full-cream milk
+- `220g` white caster sugar
+- `30g` full-cream milk powder (`~1 tbsp per tub`)
+- `0.25 tsp` fine sea salt
 
 ### Recipe Object Fields
 
@@ -57,13 +57,13 @@ When creating or adapting Philadelphia-style (egg-free) recipes, start from this
 
 Each item in `ingredients` must use one of these three shapes:
 
-1. **Fixed scaling quantity** (use decimals like `0.125`, `0.5`, `1.5`):
+1. **Fixed scaling quantity** (use decimals like `0.125`, `0.25`, `0.5`, `1.5`):
    ```json
-   { "amount": 435, "unit": "g", "name": "pouring/whipping cream" }
+   { "amount": 600, "unit": "g", "name": "pouring/whipping cream" }
    ```
 2. **Range scaling quantity**:
    ```json
-   { "min": 2, "max": 3, "unit": "tsp", "name": "pure vanilla extract (added after warming)" }
+   { "min": 3, "max": 4, "unit": "tsp", "name": "pure vanilla extract (added after warming)" }
    ```
 3. **Non-scaling literal quantity** (never scaled across 1–3 tubs):
    ```json
@@ -72,9 +72,9 @@ Each item in `ingredients` must use one of these three shapes:
 
 ### Unit Formatting Rules (`index.html`)
 
-- **`g` and `ml`**: rounded to whole numbers with no space (e.g. `435g`, `145g`).
+- **`g` and `ml`**: rounded to whole numbers with no space (e.g. `600g`, `200g`).
 - **`tsp` and `tbsp`**: formatted as Unicode fractions (`⅛`, `¼`, `⅓`, `½`, `⅔`, `¾`) with a space before the unit (e.g. `1½ tsp`). Scaled values below `0.06` display as `"pinch"`.
-- **Other units** (e.g. `"large"`, `"whole"`): formatted with up to 1 decimal place and a space before the unit (e.g. `2–3 large`). Leave `"unit": ""` for unitless counts.
+- **Other units** (e.g. `"large"`, `"whole"`): formatted with up to 1 decimal place and a space before the unit (e.g. `3–4 large`). Leave `"unit": ""` for unitless counts.
 
 ### Examples
 
@@ -87,21 +87,21 @@ Each item in `ingredients` must use one of these three shapes:
   "tag": "Mix-In",
   "subtitle": "Crisp peppermint Philadelphia base with dark chocolate shards",
   "ingredients": [
-    { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
-    { "amount": 325, "unit": "g", "name": "full-cream milk" },
-    { "amount": 160, "unit": "g", "name": "white caster sugar" },
-    { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
-    { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" },
-    { "min": 1, "max": 1.5, "unit": "tsp", "name": "pure peppermint extract" },
-    { "min": 90, "max": 120, "unit": "g", "name": "dark chocolate (50%–70%), chopped 3–5 mm (~30–40g per tub for Mix-In)" }
+    { "amount": 600, "unit": "g", "name": "pouring/whipping cream" },
+    { "amount": 450, "unit": "g", "name": "full-cream milk" },
+    { "amount": 220, "unit": "g", "name": "white caster sugar" },
+    { "amount": 30, "unit": "g", "name": "full-cream milk powder (~1 tbsp per tub)" },
+    { "amount": 0.25, "unit": "tsp", "name": "fine sea salt" },
+    { "min": 1.5, "max": 2, "unit": "tsp", "name": "pure peppermint extract" },
+    { "min": 120, "max": 150, "unit": "g", "name": "dark chocolate (50%–70%), chopped 3–5 mm (~40–50g per tub for Mix-In)" }
   ],
   "steps": [
-    "Add cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm 4–5 min / 60°C / Speed 2.5 until dissolved.",
+    "Add cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm 5–6 min / 60°C / Speed 2.5 until dissolved.",
     "Add peppermint extract and mix 10 sec / Speed 3.",
-    "Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered 20–30 minutes, lid, and freeze flat for 24 hours.",
-    "Spin each tub on Ice Cream (Re-Spin if powdery). Dig a center well, add ~30–40g chopped dark chocolate per tub, and run Mix-In."
+    "Divide evenly across Chilluxe tubs (~400 ml per tub, just below the Spoonable Max line). Cool uncovered 20–30 minutes, lid, and freeze flat for 24 hours.",
+    "Spin each tub on Ice Cream (Re-Spin if powdery). Dig a center well, add ~40–50g chopped dark chocolate per tub, and run Mix-In."
   ],
-  "note": "Peppermint strength varies by brand — start at 1 tsp and taste the chilled base before freezing."
+  "note": "Peppermint strength varies by brand — start at 1½ tsp and taste the chilled base before freezing."
 }
 ```
 
@@ -118,8 +118,8 @@ Each item in `ingredients` must use one of these three shapes:
       "id": "beans",
       "label": "Whole Bean Steep",
       "ingredients": [
-        { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
-        { "amount": 60, "unit": "g", "name": "whole coffee beans, lightly cracked" }
+        { "amount": 600, "unit": "g", "name": "pouring/whipping cream" },
+        { "amount": 80, "unit": "g", "name": "whole coffee beans, lightly cracked" }
       ],
       "steps": [
         "Warm dairy with cracked beans, steep 20 minutes, strain, chill, and freeze."
@@ -129,8 +129,8 @@ Each item in `ingredients` must use one of these three shapes:
       "id": "instant",
       "label": "Espresso Powder",
       "ingredients": [
-        { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
-        { "amount": 3, "unit": "tbsp", "name": "instant espresso powder" }
+        { "amount": 600, "unit": "g", "name": "pouring/whipping cream" },
+        { "amount": 4, "unit": "tbsp", "name": "instant espresso powder" }
       ],
       "steps": [
         "Dissolve espresso powder into warm dairy base, chill, and freeze."
