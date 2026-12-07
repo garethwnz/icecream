@@ -1,7 +1,7 @@
 [
   {
     "id": "vanilla",
-    "name": "Vanilla Ice Cream",
+    "name": "Vanilla",
     "tag": "Classic",
     "subtitle": "Clean, bright Philadelphia-style vanilla bean/extract base",
     "ingredients": [
@@ -43,7 +43,7 @@
   },
   {
     "id": "chocolate",
-    "name": "Chocolate Ice Cream",
+    "name": "Chocolate",
     "tag": "Rich",
     "subtitle": "Bloomed Dutch-process cocoa + post-heat emulsified dark chocolate",
     "ingredients": [

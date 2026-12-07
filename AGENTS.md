@@ -35,7 +35,7 @@ When creating or adapting Philadelphia-style (egg-free) recipes, start from this
 | Field | Required | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | Yes | `string` | Unique kebab-case slug (e.g. `"mint-choc-chip"`). Do not rename existing IDs so user `localStorage` overrides/checklists stay aligned. |
-| `name` | Yes | `string` | Display title in the sidebar and recipe header. |
+| `name` | Yes | `string` | Display title in the sidebar and recipe header. Keep flavour titles concise and omit `"Ice Cream"` (e.g. `"Vanilla"`, `"Chocolate"`, `"Mint Choc Chip"`). |
 | `tag` | No | `string` | Short sidebar pill badge (e.g. `"Classic"`, `"Rich"`, `"Mix-In"`, `"Fruit"`, `"Template"`). |
 | `subtitle` | No | `string` | One-line summary under the recipe title. |
 | `ingredients` | Conditional | `Ingredient[]` | Required for standard (single-version) recipes. Omit when using `variants`. |
@@ -109,7 +109,7 @@ Each item in `ingredients` must use one of these three shapes:
 ```json
 {
   "id": "example-variant-recipe",
-  "name": "Coffee Ice Cream",
+  "name": "Coffee",
   "tag": "Rich",
   "subtitle": "Choice of whole-bean steep or espresso powder",
   "variants": [
