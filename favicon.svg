@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="55%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="28%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="bgClip">
+      <rect id="bgClipRect" x="0" y="0" width="512" height="512" rx="112" />
+    </clipPath>
+
+    <linearGradient id="spoonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <radialGradient id="chocGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#9a5b32" />
+      <stop offset="55%" stop-color="#6b3a1e" />
+      <stop offset="100%" stop-color="#45210e" />
+    </radialGradient>
+    <radialGradient id="berryGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fce7f3" />
+      <stop offset="50%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#db2777" />
+    </radialGradient>
+    <radialGradient id="vanillaGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#fef9c3" />
+      <stop offset="100%" stop-color="#fde68a" />
+    </radialGradient>
+    <radialGradient id="cherryGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fca5a5" />
+      <stop offset="48%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </radialGradient>
+
+    <linearGradient id="bowlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="45%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <clipPath id="bowlClip">
+      <path d="M 110 278 C 110 356, 162 396, 256 396 C 350 396, 402 356, 402 278 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Tile Background -->
+  <rect id="bg" x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgGlow)" clip-path="url(#bgClip)" />
+
+  <!-- Contact Shadow -->
+  <ellipse cx="256" cy="422" rx="116" ry="16" fill="#0f172a" opacity="0.22" />
+
+  <!-- Dessert Spoon (tucked behind right scoop) -->
+  <g transform="translate(352 172) rotate(42)">
+    <path d="M -13 -64 C -13 -76, 13 -76, 13 -64 L 9 68 C 9 74, -9 74, -9 68 Z" fill="url(#spoonGrad)" />
+    <path d="M -5 -58 L -3 42" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+  </g>
+
+  <!-- Left Scoop: Chocolate -->
+  <circle cx="188" cy="238" r="72" fill="url(#chocGrad)" />
+  <path d="M 140 218 A 50 50 0 0 1 182 184" fill="none" stroke="#c08457" stroke-width="8" stroke-linecap="round" opacity="0.45" />
+
+  <!-- Right Scoop: Strawberry -->
+  <circle cx="324" cy="238" r="72" fill="url(#berryGrad)" />
+  <path d="M 278 214 A 48 48 0 0 1 320 184" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.5" />
+
+  <!-- Center Scoop: Vanilla (with subtle drop shadow) -->
+  <circle cx="256" cy="200" r="77" fill="#0f172a" opacity="0.12" />
+  <circle cx="256" cy="194" r="76" fill="url(#vanillaGrad)" />
+  <path d="M 206 172 A 54 54 0 0 1 252 134" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+
+  <!-- Cherry & Stem -->
+  <path d="M 258 96 C 264 78, 278 70, 296 72" fill="none" stroke="#86efac" stroke-width="8" stroke-linecap="round" />
+  <circle cx="256" cy="116" r="24" fill="#0f172a" opacity="0.14" />
+  <circle cx="256" cy="114" r="24" fill="url(#cherryGrad)" />
+  <circle cx="247" cy="105" r="6" fill="#ffffff" opacity="0.85" />
+
+  <!-- Bowl Pedestal Foot -->
+  <path d="M 206 384 L 194 410 C 192 416, 198 420, 206 420 L 306 420 C 314 420, 320 416, 318 410 L 306 384 Z" fill="url(#footGrad)" />
+  <path d="M 204 384 L 308 384 L 310 393 C 276 400, 236 400, 202 393 Z" fill="#64748b" opacity="0.25" />
+
+  <!-- Bowl Cup -->
+  <path d="M 110 278 C 110 356, 162 396, 256 396 C 350 396, 402 356, 402 278 Z" fill="url(#bowlGrad)" />
+  <g clip-path="url(#bowlClip)">
+    <rect x="96" y="278" width="320" height="14" fill="#64748b" opacity="0.18" />
+    <path d="M 104 316 Q 256 336 408 316 L 408 336 Q 256 356 104 336 Z" fill="url(#stripeGrad)" opacity="0.88" />
+    <path d="M 134 294 C 138 334, 164 366, 202 380" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+  </g>
+
+  <!-- Bowl Rim Lip -->
+  <rect x="96" y="260" width="320" height="26" rx="13" fill="url(#rimGrad)" />
+  <line x1="112" y1="266" x2="400" y2="266" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+</svg>

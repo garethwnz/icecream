@@ -10,6 +10,7 @@
 - **Repository Files**:
   - `index.html` — Single-page UI, tub-scaling engine, interactive checklists, and `localStorage` override/backup support. Fetches `./recipes.json` at runtime.
   - `recipes.json` — Source of truth for all published recipes.
+  - `manifest.webmanifest`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32x32.png`, `favicon-16x16.png`, `favicon.ico` — Web app manifest and Safari/iOS Home Screen icon assets (keep all asset links relative with `./` for GitHub Pages subpath hosting).
   - `AGENTS.md` — Repository instructions and schema reference for agents.
 
 ---

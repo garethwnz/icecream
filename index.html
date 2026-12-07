@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chilluxe &amp; TM6 Ice Cream Studio</title>
+  <meta name="theme-color" content="#f4f9fd" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ice Cream" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
       --bg: #f4f9fd;
@@ -47,7 +58,7 @@
     .app-shell {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px calc(48px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -512,7 +523,7 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       right: 20px;
       max-width: calc(100vw - 32px);
       background: var(--text);
@@ -535,7 +546,7 @@
 
     @media (max-width: 760px) {
       .app-shell {
-        padding: 16px 12px 40px;
+        padding: 16px 12px calc(40px + env(safe-area-inset-bottom));
       }
 
       .header-controls {
