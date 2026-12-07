@@ -21,6 +21,27 @@
     "note": "Great everyday base on its own or as a canvas for Mix-In swirls and crunchy add-ins."
   },
   {
+    "id": "vanilla-lite",
+    "name": "Vanilla (Lite)",
+    "tag": "Lite",
+    "subtitle": "Lighter 50/50 cream-and-milk vanilla base with ~15% less sugar",
+    "ingredients": [
+      { "amount": 380, "unit": "g", "name": "pouring/whipping cream" },
+      { "amount": 380, "unit": "g", "name": "full-cream milk" },
+      { "amount": 135, "unit": "g", "name": "white caster sugar" },
+      { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
+      { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" },
+      { "min": 2, "max": 3, "unit": "tsp", "name": "pure vanilla extract (added after warming)" }
+    ],
+    "steps": [
+      "Add the cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm for 4–5 min / 60°C / Speed 2.5 until dissolved.",
+      "Add the pure vanilla extract and mix for 10 sec / Speed 3.",
+      "Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+      "Spin each tub on Ice Cream. With less fat and sugar, it is slightly more likely to need a Re-Spin (add 1–2 tsp milk if crumbly) for a smooth, creamy finish."
+    ],
+    "note": "About 10% fewer calories per tub than Classic Vanilla using a 50/50 cream-to-milk split and ~15% less sugar. Lean toward the upper end of the vanilla range for fuller flavour."
+  },
+  {
     "id": "chocolate",
     "name": "Chocolate Ice Cream",
     "tag": "Rich",
