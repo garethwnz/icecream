@@ -1,0 +1,117 @@
+[
+  {
+    "id": "vanilla",
+    "name": "Vanilla Ice Cream",
+    "tag": "Classic",
+    "subtitle": "Clean, bright Philadelphia-style vanilla bean/extract base",
+    "ingredients": [
+      { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
+      { "amount": 325, "unit": "g", "name": "full-cream milk" },
+      { "amount": 160, "unit": "g", "name": "white caster sugar" },
+      { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
+      { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" },
+      { "min": 2, "max": 3, "unit": "tsp", "name": "pure vanilla extract (added after warming)" }
+    ],
+    "steps": [
+      "Add the cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm for 4–5 min / 60°C / Speed 2.5 until dissolved.",
+      "Add the pure vanilla extract and mix for 10 sec / Speed 3.",
+      "Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+      "Spin each tub on Ice Cream, running a Re-Spin only if the surface looks powdery or crumbly."
+    ],
+    "note": "Great everyday base on its own or as a canvas for Mix-In swirls and crunchy add-ins."
+  },
+  {
+    "id": "chocolate",
+    "name": "Chocolate Ice Cream",
+    "tag": "Rich",
+    "subtitle": "Bloomed Dutch-process cocoa + post-heat emulsified dark chocolate",
+    "ingredients": [
+      { "amount": 65, "unit": "g", "name": "dark/bittersweet chocolate (50%–70% cocoa), broken into squares" },
+      { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
+      { "amount": 325, "unit": "g", "name": "full-cream milk" },
+      { "amount": 160, "unit": "g", "name": "white caster sugar" },
+      { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
+      { "amount": 35, "unit": "g", "name": "unsweetened Dutch-process cocoa powder (~4½ tbsp)" },
+      { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" },
+      { "amount": 1.5, "unit": "tsp", "name": "pure vanilla extract (added with chocolate)" }
+    ],
+    "steps": [
+      "Chop chocolate: Add the dark chocolate to the dry TM6 bowl and chop 4–5 sec / Speed 8 into fine 3–5 mm pieces. Tip into a small bowl and set aside (no need to wash the bowl).",
+      "Cook base & bloom cocoa: Add the cream, milk, caster sugar, milk powder, cocoa powder, and salt to the bowl. Cook for 6 min / 80°C / Speed 3 until sugar dissolves and cocoa is bloomed.",
+      "Melt & emulsify: Add the reserved chopped chocolate and vanilla extract. Let sit for 1 minute to soften, then blend forward (normal spin) for 15–20 sec / Speed 6 until smooth and glossy.",
+      "Chill & freeze: Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+      "Spin each tub on Ice Cream, running a Re-Spin if powdery."
+    ],
+    "note": "Use normal forward spin (not reverse) in step 3 so the blades shear the melted chocolate into a tight emulsion."
+  },
+  {
+    "id": "orange-choc-chip",
+    "name": "Vanilla Orange Choc Chip",
+    "tag": "Mix-In",
+    "subtitle": "Citrus-infused vanilla base with dark chocolate folded in on Mix-In",
+    "variants": [
+      {
+        "id": "zest",
+        "label": "Fresh Zest Steep",
+        "ingredients": [
+          { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
+          { "amount": 325, "unit": "g", "name": "full-cream milk" },
+          { "amount": 160, "unit": "g", "name": "white caster sugar" },
+          { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
+          { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" },
+          { "min": 2, "max": 3, "unit": "large", "name": "oranges, zest peeled in wide strips (avoid white pith)" },
+          { "amount": 2, "unit": "tsp", "name": "pure vanilla extract (added after straining)" },
+          { "min": 90, "max": 120, "unit": "g", "name": "dark/bittersweet chocolate (50%–70%), chopped 3–5 mm (~30–40g per tub for Mix-In)" }
+        ],
+        "steps": [
+          "Warm & infuse: Add cream, milk, caster sugar, milk powder, salt, and orange zest to the TM6 bowl. Warm 4–5 min / 60°C / Speed 2.5 until dissolved.",
+          "Steep: Leave covered in the bowl for 15 minutes so the orange oils infuse cleanly without turning bitter.",
+          "Strain & add vanilla: Strain through a fine sieve (pressing gently on the peel), return to bowl or jug, add pure vanilla extract, and mix 10 sec / Speed 3.",
+          "Chill & freeze: Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+          "Spin & add chips: Spin each tub on Ice Cream (Re-Spin if powdery). Dig a center well, add ~30–40g chopped dark chocolate per tub, and run Mix-In."
+        ]
+      },
+      {
+        "id": "extract",
+        "label": "Quick Orange Extract",
+        "ingredients": [
+          { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
+          { "amount": 325, "unit": "g", "name": "full-cream milk" },
+          { "amount": 160, "unit": "g", "name": "white caster sugar" },
+          { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
+          { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" },
+          { "min": 1, "max": 1.5, "unit": "tsp", "name": "pure orange extract (taste and adjust)" },
+          { "amount": 2, "unit": "tsp", "name": "pure vanilla extract" },
+          { "min": 90, "max": 120, "unit": "g", "name": "dark/bittersweet chocolate (50%–70%), chopped 3–5 mm (~30–40g per tub for Mix-In)" }
+        ],
+        "steps": [
+          "Warm base: Add cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm 4–5 min / 60°C / Speed 2.5 until dissolved.",
+          "Flavour: Add the orange extract and pure vanilla extract, then mix 10 sec / Speed 3.",
+          "Chill & freeze: Divide evenly across Chilluxe tubs up to the frozen max line. Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+          "Spin & add chips: Spin each tub on Ice Cream (Re-Spin if powdery). Dig a center well, add ~30–40g chopped dark chocolate per tub, and run Mix-In."
+        ]
+      }
+    ],
+    "note": "Use 2 oranges for a gentle citrus note or 3 for a bolder orange profile. Chop chocolate in the dry TM6 bowl first (4–5 sec / Speed 8) if doing it ahead."
+  },
+  {
+    "id": "base-template",
+    "name": "Philadelphia Base",
+    "tag": "Template",
+    "subtitle": "Neutral egg-free dairy base for custom infusions and mix-ins",
+    "ingredients": [
+      { "amount": 435, "unit": "g", "name": "pouring/whipping cream" },
+      { "amount": 325, "unit": "g", "name": "full-cream milk" },
+      { "amount": 160, "unit": "g", "name": "white caster sugar" },
+      { "amount": 22, "unit": "g", "name": "full-cream milk powder (~2 tbsp)" },
+      { "amount": 0.125, "unit": "tsp", "name": "fine sea salt" }
+    ],
+    "steps": [
+      "Add cream, milk, caster sugar, milk powder, and salt to the TM6 bowl.",
+      "Warm for 4–5 min / 60°C / Speed 2.5 until sugar and milk powder are completely dissolved.",
+      "Infuse or stir in your chosen extracts/flavourings (10 sec / Speed 3).",
+      "Divide evenly across Chilluxe tubs up to the frozen max line, cool uncovered 20–30 minutes, lid, and freeze flat for 24 hours."
+    ],
+    "note": "Add 30–40g crunchy mix-ins or 2–3 tbsp thick sauce per tub on Mix-In after the main Ice Cream spin."
+  }
+]
