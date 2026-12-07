@@ -432,6 +432,11 @@
       overflow-wrap: break-word;
     }
 
+    .tm-setting {
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .note-box {
       margin-top: 14px;
       padding: 11px 13px;
@@ -915,7 +920,7 @@
           <li class="check-row ${isChecked ? "checked" : ""}" data-check="${key}">
             <input type="checkbox" ${isChecked ? "checked" : ""} aria-label="Step ${idx + 1}" />
             <span class="step-num">${idx + 1}.</span>
-            <span class="step-text">${escapeHtml(step)}</span>
+            <span class="step-text">${formatStepText(step)}</span>
           </li>
         `;
       }).join("");
@@ -952,7 +957,7 @@
             <span>TM6 &amp; Chilluxe Method</span>
           </div>
           <ul class="checklist">${stepsHtml}</ul>
-          ${recipe.note ? `<div class="note-box">${escapeHtml(recipe.note)}</div>` : ""}
+          ${recipe.note ? `<div class="note-box">${formatStepText(recipe.note)}</div>` : ""}
         </div>
       `;
 
@@ -1115,6 +1120,12 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    const TM_SETTING_RE = /\b\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*(?:hrs?|hours?|mins?|minutes?|secs?|seconds?)(?:\s*\/\s*(?:Varoma|\d+(?:\.\d+)?\s*(?:°\s*[CF]?|deg(?:rees?)?(?:\s*[CF])?)|Reverse(?:\s+spin)?|↺))*\s*\/\s*(?:(?:Reverse\s+)?(?:Speed|Sp\.?)\s*(?:\d+(?:\.\d+)?(?:\s*[–\-→]\s*\d+(?:\.\d+)?)?|Spoon|Stir)\b|Soft\s+Speed\b|Stir(?:\s+Speed)?\b|Spoon(?:\s+Speed)?\b|Turbo\b|Dough\b)(?:\s*\/\s*(?:Reverse(?:\s+spin)?\b|↺))?(?:\s*\(Reverse\))?/gi;
+
+    function formatStepText(str) {
+      return escapeHtml(str).replace(TM_SETTING_RE, match => `<strong class="tm-setting">${match}</strong>`);
     }
 
     function render() {
