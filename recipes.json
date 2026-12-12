@@ -116,6 +116,56 @@
     "note": "Use 3 oranges (for 3 tubs) for a gentle citrus note or 4 for a bolder orange profile. Chop chocolate in the dry TM6 bowl first (4–5 sec / Speed 8) if doing it ahead."
   },
   {
+    "id": "orange-choc-chip-lite",
+    "name": "Vanilla Orange Choc Chip (Lite)",
+    "tag": "Lite",
+    "subtitle": "Lighter 50/50 cream-and-milk citrus vanilla base (~15% less sugar) with dark chocolate Mix-In",
+    "variants": [
+      {
+        "id": "zest",
+        "label": "Fresh Zest Steep",
+        "ingredients": [
+          { "amount": 540, "unit": "g", "name": "pouring/whipping cream" },
+          { "amount": 540, "unit": "g", "name": "full-cream milk" },
+          { "amount": 185, "unit": "g", "name": "white caster sugar" },
+          { "amount": 30, "unit": "g", "name": "full-cream milk powder (~1 tbsp per tub)" },
+          { "amount": 0.25, "unit": "tsp", "name": "fine sea salt" },
+          { "min": 3, "max": 4, "unit": "large", "name": "oranges, zest peeled in wide strips (avoid white pith)" },
+          { "amount": 3, "unit": "tsp", "name": "pure vanilla extract (added after straining)" },
+          { "min": 120, "max": 150, "unit": "g", "name": "dark/bittersweet chocolate (50%–70%), chopped 3–5 mm (~40–50g per tub for Mix-In)" }
+        ],
+        "steps": [
+          "Warm & infuse: Add cream, milk, caster sugar, milk powder, salt, and orange zest to the TM6 bowl. Warm 5–6 min / 60°C / Speed 2.5 until dissolved.",
+          "Steep: Leave covered in the bowl for 15 minutes so the orange oils infuse cleanly without turning bitter.",
+          "Strain & add vanilla: Strain through a fine sieve (pressing gently on the peel), return to bowl or jug, add pure vanilla extract, and mix 10 sec / Speed 3.",
+          "Chill & freeze: Divide evenly across Chilluxe tubs (~400 ml per tub, just below the Spoonable Max line). Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+          "Spin & add chips: Spin each tub on Ice Cream. With less fat and sugar, it is slightly more likely to need a Re-Spin (add 1–2 tsp milk if crumbly) before digging a center well, adding ~40–50g chopped dark chocolate per tub, and running Mix-In."
+        ]
+      },
+      {
+        "id": "extract",
+        "label": "Quick Orange Extract",
+        "ingredients": [
+          { "amount": 540, "unit": "g", "name": "pouring/whipping cream" },
+          { "amount": 540, "unit": "g", "name": "full-cream milk" },
+          { "amount": 185, "unit": "g", "name": "white caster sugar" },
+          { "amount": 30, "unit": "g", "name": "full-cream milk powder (~1 tbsp per tub)" },
+          { "amount": 0.25, "unit": "tsp", "name": "fine sea salt" },
+          { "min": 1.5, "max": 2, "unit": "tsp", "name": "pure orange extract (taste and adjust)" },
+          { "amount": 3, "unit": "tsp", "name": "pure vanilla extract" },
+          { "min": 120, "max": 150, "unit": "g", "name": "dark/bittersweet chocolate (50%–70%), chopped 3–5 mm (~40–50g per tub for Mix-In)" }
+        ],
+        "steps": [
+          "Warm base: Add cream, milk, caster sugar, milk powder, and salt to the TM6 bowl. Warm 5–6 min / 60°C / Speed 2.5 until dissolved.",
+          "Flavour: Add the orange extract and pure vanilla extract, then mix 10 sec / Speed 3.",
+          "Chill & freeze: Divide evenly across Chilluxe tubs (~400 ml per tub, just below the Spoonable Max line). Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+          "Spin & add chips: Spin each tub on Ice Cream. With less fat and sugar, it is slightly more likely to need a Re-Spin (add 1–2 tsp milk if crumbly) before digging a center well, adding ~40–50g chopped dark chocolate per tub, and running Mix-In."
+        ]
+      }
+    ],
+    "note": "Uses the lighter 50/50 cream-to-milk split and ~15% less sugar (~9% lighter base / ~7% fewer calories per tub overall). Lean toward 4 oranges (for 3 tubs) or the upper end of the extract range for fuller citrus flavour; chop chocolate in the dry TM6 bowl first (4–5 sec / Speed 8) if doing it ahead."
+  },
+  {
     "id": "base-template",
     "name": "Philadelphia Base",
     "tag": "Template",
