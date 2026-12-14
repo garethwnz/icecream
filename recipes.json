@@ -101,8 +101,8 @@
           { "amount": 220, "unit": "g", "name": "white caster sugar" },
           { "amount": 30, "unit": "g", "name": "full-cream milk powder (~1 tbsp per tub)" },
           { "amount": 0.25, "unit": "tsp", "name": "fine sea salt" },
-          { "min": 1.5, "max": 2, "unit": "tsp", "name": "pure orange extract (taste and adjust)" },
-          { "amount": 3, "unit": "tsp", "name": "pure vanilla extract" },
+          { "min": 2.5, "max": 3, "unit": "tsp", "name": "pure orange extract (taste and adjust)" },
+          { "amount": 2, "unit": "tsp", "name": "pure vanilla extract" },
           { "min": 120, "max": 150, "unit": "g", "name": "dark/bittersweet chocolate (50%–70%), chopped 3–5 mm (~40–50g per tub for Mix-In)" }
         ],
         "steps": [
@@ -151,8 +151,8 @@
           { "amount": 185, "unit": "g", "name": "white caster sugar" },
           { "amount": 30, "unit": "g", "name": "full-cream milk powder (~1 tbsp per tub)" },
           { "amount": 0.25, "unit": "tsp", "name": "fine sea salt" },
-          { "min": 1.5, "max": 2, "unit": "tsp", "name": "pure orange extract (taste and adjust)" },
-          { "amount": 3, "unit": "tsp", "name": "pure vanilla extract" },
+          { "min": 2.5, "max": 3, "unit": "tsp", "name": "pure orange extract (taste and adjust)" },
+          { "amount": 2, "unit": "tsp", "name": "pure vanilla extract" },
           { "min": 120, "max": 150, "unit": "g", "name": "dark/bittersweet chocolate (50%–70%), chopped 3–5 mm (~40–50g per tub for Mix-In)" }
         ],
         "steps": [
