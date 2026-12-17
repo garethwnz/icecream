@@ -66,6 +66,30 @@
     "note": "Use normal forward spin (not reverse) in step 3 so the blades shear the melted chocolate into a tight emulsion."
   },
   {
+    "id": "chocolate-lite",
+    "name": "Chocolate (Lite)",
+    "tag": "Lite",
+    "subtitle": "Lighter 50/50 cream-and-milk bloomed cocoa & dark chocolate base with ~15% less sugar",
+    "ingredients": [
+      { "amount": 85, "unit": "g", "name": "dark/bittersweet chocolate (50%–70% cocoa), broken into squares" },
+      { "amount": 495, "unit": "g", "name": "pouring/whipping cream" },
+      { "amount": 495, "unit": "g", "name": "full-cream milk" },
+      { "amount": 175, "unit": "g", "name": "white caster sugar" },
+      { "amount": 30, "unit": "g", "name": "full-cream milk powder (~1 tbsp per tub)" },
+      { "amount": 45, "unit": "g", "name": "unsweetened Dutch-process cocoa powder (~2 tbsp per tub)" },
+      { "amount": 0.25, "unit": "tsp", "name": "fine sea salt" },
+      { "amount": 2, "unit": "tsp", "name": "pure vanilla extract (added with chocolate)" }
+    ],
+    "steps": [
+      "Chop chocolate: Add the dark chocolate to the dry TM6 bowl and chop 4–5 sec / Speed 8 into fine 3–5 mm pieces. Tip into a small bowl and set aside (no need to wash the bowl).",
+      "Cook base & bloom cocoa: Add the cream, milk, caster sugar, milk powder, cocoa powder, and salt to the bowl. Cook for 7–8 min / 80°C / Speed 3 until sugar dissolves and cocoa is bloomed.",
+      "Melt & emulsify: Add the reserved chopped chocolate and vanilla extract. Let sit for 1 minute to soften, then blend forward (normal spin) for 15–20 sec / Speed 6 until smooth and glossy.",
+      "Chill & freeze: Divide evenly across Chilluxe tubs (~400 ml per tub, just below the Spoonable Max line). Cool uncovered for 20–30 minutes, lid, and freeze flat for 24 hours.",
+      "Spin each tub on Ice Cream. With less fat and sugar, it is slightly more likely to need a Re-Spin (add 1–2 tsp milk if crumbly) for a smooth, creamy finish."
+    ],
+    "note": "About 7–8% fewer calories per tub than Rich Chocolate using a 50/50 cream-to-milk split and ~15% less caster sugar while keeping the full cocoa and dark chocolate. Use normal forward spin (not reverse) in step 3 so the blades shear the melted chocolate into a tight emulsion."
+  },
+  {
     "id": "orange-choc-chip",
     "name": "Vanilla Orange Choc Chip",
     "tag": "Mix-In",
