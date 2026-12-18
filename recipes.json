@@ -47,7 +47,7 @@
     "tag": "Rich",
     "subtitle": "Bloomed Dutch-process cocoa + post-heat emulsified dark chocolate",
     "ingredients": [
-      { "amount": 85, "unit": "g", "name": "dark/bittersweet chocolate (50%–70% cocoa), broken into squares" },
+      { "amount": 40, "unit": "g", "name": "dark/bittersweet chocolate (50%–70% cocoa), broken into squares" },
       { "amount": 555, "unit": "g", "name": "pouring/whipping cream" },
       { "amount": 420, "unit": "g", "name": "full-cream milk" },
       { "amount": 205, "unit": "g", "name": "white caster sugar" },
@@ -71,7 +71,7 @@
     "tag": "Lite",
     "subtitle": "Lighter 50/50 cream-and-milk bloomed cocoa & dark chocolate base with ~15% less sugar",
     "ingredients": [
-      { "amount": 85, "unit": "g", "name": "dark/bittersweet chocolate (50%–70% cocoa), broken into squares" },
+      { "amount": 40, "unit": "g", "name": "dark/bittersweet chocolate (50%–70% cocoa), broken into squares" },
       { "amount": 495, "unit": "g", "name": "pouring/whipping cream" },
       { "amount": 495, "unit": "g", "name": "full-cream milk" },
       { "amount": 175, "unit": "g", "name": "white caster sugar" },
