@@ -320,7 +320,31 @@
       flex-wrap: wrap;
     }
 
-    /* Variant Toggle */
+    /* Recipe Controls (Base & Variant Toggles) */
+    .recipe-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px 16px;
+      margin-top: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .control-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding-left: 2px;
+    }
+
     .variant-bar {
       display: inline-flex;
       flex-wrap: wrap;
@@ -330,7 +354,6 @@
       border-radius: 9px;
       padding: 3px;
       gap: 3px;
-      margin-top: 14px;
     }
 
     .variant-btn {
@@ -347,6 +370,12 @@
     .variant-btn.active {
       background: #fff;
       color: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .variant-btn.active-lite {
+      background: #fff;
+      color: var(--teal);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
@@ -368,6 +397,11 @@
       background: var(--surface-soft);
       padding: 3px 10px;
       border-radius: 999px;
+    }
+
+    .section-badge-lite {
+      color: var(--teal);
+      background: #e6f7f5;
     }
 
     /* Checklist Items */
@@ -572,6 +606,7 @@
       recipes: [],
       activeId: "vanilla",
       tubs: 3,
+      modeByRecipe: {},
       variantByRecipe: {},
       checked: {}
     };
@@ -626,19 +661,38 @@
     }
 
     function getActiveContent(recipe) {
-      if (recipe.variants && recipe.variants.length > 0) {
-        const chosenId = state.variantByRecipe[recipe.id] || recipe.variants[0].id;
-        const variant = recipe.variants.find(v => v.id === chosenId) || recipe.variants[0];
+      const hasLite = Boolean(recipe.lite);
+      const mode = hasLite && state.modeByRecipe[recipe.id] === "lite" ? "lite" : "regular";
+      const source = mode === "lite" ? recipe.lite : recipe;
+      const subtitle = source.subtitle ?? recipe.subtitle ?? "";
+      const note = source.note ?? recipe.note ?? "";
+      const variants = source.variants && source.variants.length > 0 ? source.variants : null;
+
+      if (variants) {
+        const chosenId = state.variantByRecipe[recipe.id] || variants[0].id;
+        const variant = variants.find(v => v.id === chosenId) || variants[0];
         return {
+          hasLite,
+          mode,
+          variants,
           variantId: variant.id,
-          ingredients: variant.ingredients,
-          steps: variant.steps
+          variantLabel: variant.label,
+          subtitle,
+          note,
+          ingredients: variant.ingredients || [],
+          steps: variant.steps || []
         };
       }
       return {
+        hasLite,
+        mode,
+        variants: null,
         variantId: "default",
-        ingredients: recipe.ingredients || [],
-        steps: recipe.steps || []
+        variantLabel: "",
+        subtitle,
+        note,
+        ingredients: source.ingredients || [],
+        steps: source.steps || []
       };
     }
 
@@ -685,16 +739,33 @@
 
       state.activeId = recipe.id;
       const content = getActiveContent(recipe);
-      const checkPrefix = `${recipe.id}:${content.variantId}`;
+      const checkPrefix = `${recipe.id}:${content.mode}:${content.variantId}`;
 
-      const variantsHtml = recipe.variants && recipe.variants.length > 0
-        ? `<div class="variant-bar" role="group" aria-label="Recipe variation">
-            ${recipe.variants.map(v => `
-              <button class="variant-btn ${v.id === content.variantId ? "active" : ""}" data-variant="${escapeHtml(v.id)}">
-                ${escapeHtml(v.label)}
-              </button>
-            `).join("")}
+      const modeToggleHtml = content.hasLite
+        ? `<div class="control-group">
+            <span class="control-label">Base</span>
+            <div class="variant-bar" role="group" aria-label="Base style">
+              <button type="button" class="variant-btn ${content.mode === "regular" ? "active" : ""}" data-mode="regular">Regular</button>
+              <button type="button" class="variant-btn ${content.mode === "lite" ? "active-lite" : ""}" data-mode="lite">Lite</button>
+            </div>
           </div>`
+        : "";
+
+      const variantsHtml = content.variants
+        ? `<div class="control-group">
+            <span class="control-label">Variation</span>
+            <div class="variant-bar" role="group" aria-label="Recipe variation">
+              ${content.variants.map(v => `
+                <button type="button" class="variant-btn ${v.id === content.variantId ? "active" : ""}" data-variant="${escapeHtml(v.id)}">
+                  ${escapeHtml(v.label)}
+                </button>
+              `).join("")}
+            </div>
+          </div>`
+        : "";
+
+      const controlsHtml = (modeToggleHtml || variantsHtml)
+        ? `<div class="recipe-controls">${modeToggleHtml}${variantsHtml}</div>`
         : "";
 
       const ingHtml = content.ingredients.map((item, idx) => {
@@ -722,13 +793,16 @@
         `;
       }).join("");
 
+      const tubLabel = `${state.tubs} ${state.tubs === 1 ? "Tub" : "Tubs"}`;
+      const badgeLabel = content.mode === "lite" ? `${tubLabel} · Lite` : tubLabel;
+
       panel.innerHTML = `
         <div class="card">
           <div class="recipe-header">
             <div>
               <h2 class="recipe-title">${escapeHtml(recipe.name)}</h2>
-              ${recipe.subtitle ? `<p class="recipe-subtitle">${escapeHtml(recipe.subtitle)}</p>` : ""}
-              ${variantsHtml}
+              ${content.subtitle ? `<p class="recipe-subtitle">${escapeHtml(content.subtitle)}</p>` : ""}
+              ${controlsHtml}
             </div>
             <div class="recipe-actions">
               <button class="btn btn-sm" id="copyMdBtn">Copy Recipe</button>
@@ -740,7 +814,7 @@
         <div class="card">
           <div class="section-title">
             <span>Ingredients</span>
-            <span class="section-badge">${state.tubs} ${state.tubs === 1 ? "Tub" : "Tubs"}</span>
+            <span class="section-badge ${content.mode === "lite" ? "section-badge-lite" : ""}">${escapeHtml(badgeLabel)}</span>
           </div>
           <ul class="checklist">${ingHtml}</ul>
         </div>
@@ -750,11 +824,18 @@
             <span>TM6 &amp; Chilluxe Method</span>
           </div>
           <ul class="checklist">${stepsHtml}</ul>
-          ${recipe.note ? `<div class="note-box">${formatStepText(recipe.note)}</div>` : ""}
+          ${content.note ? `<div class="note-box">${formatStepText(content.note)}</div>` : ""}
         </div>
       `;
 
-      panel.querySelectorAll(".variant-btn").forEach(btn => {
+      panel.querySelectorAll("[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.modeByRecipe[recipe.id] = btn.dataset.mode;
+          renderRecipe();
+        });
+      });
+
+      panel.querySelectorAll("[data-variant]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.variantByRecipe[recipe.id] = btn.dataset.variant;
           renderRecipe();
@@ -775,15 +856,19 @@
 
       document.getElementById("resetChecksBtn").addEventListener("click", () => {
         Object.keys(state.checked).forEach(k => {
-          if (k.startsWith(checkPrefix)) delete state.checked[k];
+          if (k.startsWith(checkPrefix + ":")) delete state.checked[k];
         });
         renderRecipe();
         showToast("Checks cleared");
       });
 
       document.getElementById("copyMdBtn").addEventListener("click", () => {
+        const qualifiers = [];
+        if (content.mode === "lite") qualifiers.push("Lite");
+        if (content.variantLabel) qualifiers.push(content.variantLabel);
+        qualifiers.push(tubLabel);
         const lines = [
-          `# ${recipe.name} (${state.tubs} ${state.tubs === 1 ? "Tub" : "Tubs"})`,
+          `# ${recipe.name} (${qualifiers.join(", ")})`,
           "",
           "## Ingredients",
           ...content.ingredients.map(i => `- ${formatQty(i, state.tubs)} ${i.name}`),
@@ -791,7 +876,7 @@
           "## Method",
           ...content.steps.map((s, idx) => `${idx + 1}. ${s}`)
         ];
-        if (recipe.note) lines.push("", `> ${recipe.note}`);
+        if (content.note) lines.push("", `> ${content.note}`);
         navigator.clipboard.writeText(lines.join("\n"))
           .then(() => showToast("Copied recipe to clipboard"))
           .catch(() => showToast("Copy failed"));

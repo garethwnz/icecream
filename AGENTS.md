@@ -43,6 +43,7 @@ When creating or adapting Philadelphia-style (egg-free) recipes, start from this
 | `steps` | Conditional | `string[]` | Ordered TM6 & Chilluxe preparation steps. Required for standard recipes; omit when using `variants`. |
 | `variants` | Conditional | `Variant[]` | Use instead of top-level `ingredients` and `steps` for recipes with multiple variations (e.g. zest steep vs. extract). |
 | `note` | No | `string` | Optional tip or serving note rendered below the steps. |
+| `lite` | No | `object` | Optional lighter base override (`subtitle`, `ingredients` + `steps` OR `variants` with matching `id`s, and `note`) shown via the Regular/Lite toggle inside the flavour. |
 
 ### Variant Object Fields (inside `variants`)
 
@@ -146,7 +147,7 @@ Each item in `ingredients` must use one of these three shapes:
 ## Editing & Publishing Workflow
 
 1. **Before committing**:
-   - Validate that `recipes.json` is strict valid JSON (2-space indented, no trailing commas or comments) and satisfies the schema: unique `id` on every recipe, 3-tub scale quantities, and either (`ingredients` + `steps`) or non-empty `variants`.
+   - Validate that `recipes.json` is strict valid JSON (2-space indented, no trailing commas or comments) and satisfies the schema: unique `id` on every recipe, 3-tub scale quantities, and either (`ingredients` + `steps`) or non-empty `variants` (and if `lite` is present, its structure is valid and any `variants` match the regular variant `id`s).
    - If you modify `index.html`, keep all fetch/asset paths **relative** (e.g. `./recipes.json`, never `/recipes.json`) because GitHub Pages hosts this site under `/icecream/`. Verify JavaScript syntax before committing.
 2. **Commit and push directly to `main`**:
    - Do **not** create feature branches or pull requests unless explicitly requested by the user.
